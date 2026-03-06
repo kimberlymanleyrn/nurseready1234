@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-teal-primary: #00897B;
+  --color-teal-light: #E0F2F2;
+  --color-teal-dark: #00695C;
+}
+
+@layer base {
+  body {
+    @apply bg-[#E0F2F2] text-slate-900;
+  }
+}
+
+@layer components {
+  .medical-card {
+    @apply bg-white p-6 rounded-3xl shadow-sm transition-all hover:shadow-md;
+  }
+
+  .heading-font {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.animate-bounceIn {
+  animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Markdown styling for AI responses */
+.prose h1, .prose h2, .prose h3 {
+  @apply text-slate-800 font-bold mt-6 mb-4;
+}
+
+.prose h1 { @apply text-2xl; }
+.prose h2 { @apply text-xl; }
+.prose h3 { @apply text-lg; }
+
+.prose p {
+  @apply text-slate-600 leading-relaxed mb-4 text-sm;
+}
+
+.prose ul, .prose ol {
+  @apply mb-4 pl-5 space-y-2;
+}
+
+.prose li {
+  @apply text-slate-600 text-sm;
+}
+
+.prose strong {
+  @apply text-slate-800 font-bold;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-[#00897B] pl-4 italic text-slate-700 bg-[#E0F2F2] py-2 rounded-r-lg;
+}
